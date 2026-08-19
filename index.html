@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Повернення до школи — PRO Батьків</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ocean:#2E7DA8;--ocean-l:#B8D9EE;--ocean-ll:#EDF5FB;
+  --sage:#3A8A6A;--sage-l:#A8D4BC;--sage-ll:#E8F5EE;
+  --sand:#C49040;--sand-l:#EDD89A;--sand-ll:#FDF8EC;
+  --coral:#C05840;--coral-l:#EDB8A8;--coral-ll:#FBF0EC;
+  --mist:#5A7A8A;--mist-l:#B8CED8;--mist-ll:#EEF4F7;
+  --lavender:#7A6AB0;--lavender-l:#C8BEDC;--lavender-ll:#F0EEF8;
+  --ink:#1C2230;--ink2:#3A4455;--muted:#6A7A88;
+  --cream:#FAFCFA;--white:#FFFFFF;--border:#D8E4EC;
+}
+body{font-family:'Manrope',sans-serif;background:#121820;overflow:hidden;color:var(--ink)}
+#app{display:flex;flex-direction:column;height:100vh;width:100vw}
+#sa{flex:1;position:relative;overflow:hidden}
+.slide{display:none;width:100%;height:100%;padding:44px 68px;position:relative;flex-direction:column;justify-content:center;animation:si .3s ease}
+.slide.active{display:flex}
+@keyframes si{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.bg-hero{background:linear-gradient(135deg,#EBF5F0 0%,#F5FAFD 50%,#EEF4F0 100%)}
+.bg-cream{background:var(--cream)}
+.bg-ocean{background:var(--ocean-ll)}
+.bg-sage{background:var(--sage-ll)}
+.bg-sand{background:var(--sand-ll)}
+.bg-coral{background:var(--coral-ll)}
+.bg-mist{background:var(--mist-ll)}
+.bg-lavender{background:var(--lavender-ll)}
+.bg-deep-ocean{background:linear-gradient(135deg,#1E5A7A 0%,#2A7098 100%)}
+.bg-deep-sage{background:linear-gradient(135deg,#246850 0%,#308060 100%)}
+.bg-deep-sand{background:linear-gradient(135deg,#9A6A20 0%,#B88030 100%)}
+
+.slide::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--ocean),var(--sage),var(--sand),var(--coral))}
+
+.snum{position:absolute;top:20px;right:28px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.bg-deep-ocean .snum,.bg-deep-sage .snum,.bg-deep-sand .snum{color:rgba(255,255,255,.4)}
+
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:4px 13px;border-radius:20px;margin-bottom:14px}
+.tg-o{background:var(--ocean-l);color:#1A4A6A}
+.tg-s{background:var(--sage-l);color:#1A5A3A}
+.tg-sa{background:var(--sand-l);color:#6A4A10}
+.tg-c{background:var(--coral-l);color:#6A2A18}
+.tg-m{background:var(--mist-l);color:#2A4A58}
+.tg-l{background:var(--lavender-l);color:#3A2A70}
+
+h1{font-family:'Unbounded',sans-serif;font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:900;line-height:1.1;color:var(--ink);margin-bottom:16px}
+h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.3rem,2.6vw,2rem);font-weight:700;line-height:1.15;color:var(--ink);margin-bottom:14px}
+.bg-deep-ocean h1,.bg-deep-ocean h2,.bg-deep-sage h1,.bg-deep-sage h2,.bg-deep-sand h1,.bg-deep-sand h2{color:white}
+
+.bul{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:clamp(1rem,1.9vw,1.4rem);color:var(--ink2);line-height:1.45;font-weight:500}
+.bul::before{content:'◆';font-size:.5rem;margin-top:7px;flex-shrink:0}
+.bo::before{color:var(--ocean)}.bs::before{color:var(--sage)}.bsa::before{color:var(--sand)}.bc::before{color:var(--coral)}.bm::before{color:var(--mist)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 22px}
+.card-o{background:var(--ocean-ll);border:1px solid var(--ocean-l);border-radius:14px;padding:18px 22px}
+.card-s{background:var(--sage-ll);border:1px solid var(--sage-l);border-radius:14px;padding:18px 22px}
+.card-sa{background:var(--sand-ll);border:1px solid var(--sand-l);border-radius:14px;padding:18px 22px}
+.card-m{background:var(--mist-ll);border:1px solid var(--mist-l);border-radius:14px;padding:18px 22px}
+.card-l{background:var(--lavender-ll);border:1px solid var(--lavender-l);border-radius:14px;padding:18px 22px}
+
+.ctitle{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.ct-o{color:#1A4A6A}.ct-s{color:#1A5A3A}.ct-sa{color:#6A4A10}.ct-c{color:#6A2A18}.ct-m{color:#2A4A58}.ct-l{color:#3A2A70}
+
+.hl{border-left:4px solid var(--ocean);background:var(--ocean-ll);border-radius:0 12px 12px 0;padding:14px 20px;font-family:'Unbounded',sans-serif;font-size:clamp(.95rem,1.8vw,1.3rem);color:var(--ink);line-height:1.5;font-weight:400}
+.hl-s{border-left-color:var(--sage);background:var(--sage-ll)}
+.hl-sa{border-left-color:var(--sand);background:var(--sand-ll)}
+.hl-m{border-left-color:var(--mist);background:var(--mist-ll)}
+
+.bad{background:#FBF0EC;border:1px solid var(--coral-l);border-radius:11px;padding:14px 18px;font-size:clamp(.9rem,1.7vw,1.25rem);color:#5A2018;line-height:1.55;font-weight:500}
+.good{background:var(--sage-ll);border:1px solid var(--sage-l);border-radius:11px;padding:14px 18px;font-size:clamp(.9rem,1.7vw,1.25rem);color:#1A4A2A;line-height:1.55;font-weight:500}
+.bl-bad{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:7px}
+.bl-good{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:7px}
+
+.casebox{background:var(--sand-ll);border-left:4px solid var(--sand);border-radius:0 12px 12px 0;padding:13px 18px;font-size:clamp(.88rem,1.65vw,1.2rem);line-height:1.7;color:var(--ink2);font-weight:500}
+.caselbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-bottom:5px}
+
+.age{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;padding:10px 14px;background:var(--white);border-radius:9px;border-left:3px solid var(--ocean);font-size:clamp(.9rem,1.7vw,1.25rem);line-height:1.5;color:var(--ink2);font-weight:500}
+.abadge{background:var(--ocean);color:white;font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+
+.step{display:flex;gap:11px;align-items:flex-start;margin-bottom:8px;padding:10px 14px;background:var(--white);border-radius:9px;border:1px solid var(--border);font-size:clamp(.9rem,1.7vw,1.25rem);color:var(--ink2);font-weight:500;line-height:1.45}
+.sn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;color:white;margin-top:1px}
+.sn-o{background:var(--ocean)}.sn-s{background:var(--sage)}.sn-sa{background:var(--sand)}
+
+table.t{width:100%;border-collapse:collapse;font-size:clamp(.88rem,1.65vw,1.2rem)}
+table.t th{background:var(--ocean);color:white;font-weight:700;padding:9px 14px;text-align:left;font-size:11px;letter-spacing:.05em}
+table.t th:first-child{border-radius:9px 0 0 0}
+table.t th:last-child{border-radius:0 9px 0 0}
+table.t td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--ink2);line-height:1.45;vertical-align:top;font-weight:500}
+table.t tr:nth-child(even) td{background:var(--ocean-ll)}
+table.t tr:last-child td{border-bottom:none}
+
+.chk{display:flex;align-items:flex-start;gap:11px;padding:8px 14px;margin-bottom:7px;background:var(--white);border-radius:9px;border:1px solid var(--border);font-size:clamp(.9rem,1.7vw,1.25rem);color:var(--ink2);cursor:pointer;line-height:1.45;font-weight:500}
+.chk:hover{background:var(--sage-ll);border-color:var(--sage-l)}
+.chk input{width:17px;height:17px;accent-color:var(--sage);flex-shrink:0;margin-top:1px;cursor:pointer}
+
+.know{background:var(--ocean-ll);border:1px solid var(--ocean-l);border-radius:14px;padding:20px 24px}
+.do{background:var(--sage-ll);border:1px solid var(--sage-l);border-radius:14px;padding:20px 24px}
+.kdtitle{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:11px}
+.kt{color:#1A4A6A}.dt{color:#1A5A3A}
+.kditem{font-size:clamp(.9rem,1.7vw,1.25rem);line-height:1.6;color:var(--ink2);margin-bottom:8px;padding-left:10px;border-left:2px solid var(--ocean);font-weight:500}
+.do .kditem{border-left-color:var(--sage)}
+
+.chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.chip{background:rgba(255,255,255,.82);border:1px solid var(--border);border-radius:9px;padding:9px 20px;font-size:1rem;color:var(--ink2);font-weight:600}
+
+.sci{background:#F0F6FA;border:1px solid var(--ocean-l);border-radius:11px;padding:13px 18px;margin-top:12px;font-size:clamp(.82rem,1.55vw,1.1rem);color:var(--mist);line-height:1.7;font-weight:500}
+.sci-lbl{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--ocean);margin-bottom:6px}
+
+/* NOTES */
+#npanel{position:fixed;bottom:0;left:0;right:0;background:rgba(250,252,250,.97);border-top:3px solid var(--ocean);padding:13px 28px 16px;transform:translateY(100%);transition:transform .3s;z-index:100;max-height:42vh;overflow-y:auto;box-shadow:0 -3px 20px rgba(46,125,168,.12)}
+#npanel.open{transform:translateY(0)}
+#nhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#nlbl{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean)}
+#nclose{background:none;border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;font-size:.78rem;padding:2px 10px;font-family:'Manrope',sans-serif}
+#ntxt{font-size:.86rem;line-height:1.9;color:var(--ink2);white-space:pre-line}
+
+/* CONTROLS */
+#ctrl{height:50px;background:var(--white);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0;box-shadow:0 -1px 6px rgba(0,0,0,.05)}
+.cl,.cr{display:flex;align-items:center;gap:9px}
+.cc{display:flex;align-items:center;gap:11px}
+#pbar{width:176px;height:3px;background:#D8E8F0;border-radius:2px;overflow:hidden}
+#pfill{height:100%;background:linear-gradient(to right,var(--ocean),var(--sage),var(--sand));transition:width .3s}
+#scount{font-size:.68rem;color:var(--muted);letter-spacing:.06em;font-weight:600}
+.cbtn{background:var(--white);border:1px solid var(--border);border-radius:7px;color:var(--ink2);padding:4px 12px;font-size:.7rem;font-family:'Manrope',sans-serif;cursor:pointer;font-weight:700;transition:all .15s}
+.cbtn:hover{background:var(--ocean-ll);border-color:var(--ocean-l);color:#1A4A6A}
+.nbtn{background:var(--white);border:1px solid var(--border);border-radius:7px;color:var(--ink);padding:4px 14px;font-size:.8rem;cursor:pointer;font-weight:800;transition:all .15s;font-family:'Manrope',sans-serif}
+.nbtn:hover{background:var(--ocean);border-color:var(--ocean);color:white}
+#tdsp{font-size:.7rem;color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums;min-width:36px;font-weight:700}
+#ntoggle.on{background:var(--ocean);border-color:var(--ocean);color:white}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="sa">
+
+<!-- 0: TITLE -->
+<div class="slide bg-hero active" data-n="0">
+  <div class="snum">0 / 30</div>
+  <div style="text-align:center;max-width:760px;margin:0 auto;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ocean);margin-bottom:14px;">PRO БАТЬКІВ · ВЕБІНАР</div>
+    <h1 style="margin-bottom:10px;">Повернення до школи<br><span style="color:var(--ocean);">без стресу</span></h1>
+    <div style="font-family:'Unbounded',sans-serif;font-size:clamp(1rem,2vw,1.5rem);font-weight:400;color:var(--ink2);margin-bottom:26px;line-height:1.4;">для дитини та батьків</div>
+    <div class="chips">
+      <div class="chip">📚 Режим та біоритми</div>
+      <div class="chip">💚 Емоційна безпека</div>
+      <div class="chip">✏️ Домашка без криків</div>
+      <div class="chip">📱 Цифрова гігієна</div>
+    </div>
+    <div style="margin-top:22px;background:rgba(255,255,255,.8);border:1px solid var(--border);border-radius:13px;padding:14px 22px;font-size:.78rem;color:var(--ink2);line-height:2;text-align:left;">
+      <strong style="font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ocean);">📋 Структура 60 хв</strong><br>
+      00–04 Вступ + опитування · 04–12 Контролер vs Тренер · 12–22 Сон і режим<br>
+      22–30 Емоційна безпека · 30–38 Комунікація і домашка · 38–46 Гаджети<br>
+      46–54 Маршрутна карта вересня · 54–60 Підсумок + Q&amp;A
+    </div>
+  </div>
+</div>
+
+<!-- 1: SPEAKER -->
+<div class="slide bg-ocean" data-n="1">
+  <div class="snum">1 / 30</div>
+  <div class="two" style="gap:48px;align-items:center;">
+    <div style="text-align:center;">
+      <div style="width:140px;height:140px;border-radius:50%;background:var(--ocean-l);border:4px solid var(--ocean);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;">👩</div>
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:700;color:var(--ink);">Марія Мельничук</div>
+      <div style="font-size:.95rem;color:var(--muted);margin-top:5px;font-weight:600;">Клінічна психологиня</div>
+    </div>
+    <div>
+      <div class="tag tg-o">Хто я</div>
+      <div class="bul bo">Магістриня клінічної психології</div>
+      <div class="bul bo">Понад 8 років роботи з дітьми та батьками</div>
+      <div class="bul bo">Викладачка Soft Skills та Майстерні Лідерства</div>
+      <div class="hl" style="margin-top:18px;">Сьогодні без ідеальних порад. Тільки те, що реально працює.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2: WORRIES -->
+<div class="slide bg-cream" data-n="2">
+  <div class="snum">2 / 30</div>
+  <div class="tag tg-o">Що найбільше турбує</div>
+  <h2>Напишіть у чат: яка з тривог резонує найбільше?</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:1.5rem;">😴</div><div><div style="font-weight:700;font-size:1.05rem;margin-bottom:4px;">1. Збитий режим</div><div style="font-size:.9rem;color:var(--muted);">Неможливо вкласти звечора, не добудитися вранці</div></div></div>
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:1.5rem;">📱</div><div><div style="font-weight:700;font-size:1.05rem;margin-bottom:4px;">2. Цифровий полон</div><div style="font-size:.9rem;color:var(--muted);">Дитина живе в телефоні і «забула все за літо»</div></div></div>
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:1.5rem;">🛡</div><div><div style="font-weight:700;font-size:1.05rem;margin-bottom:4px;">3. Стрес і безпека</div><div style="font-size:.9rem;color:var(--muted);">Тривоги, уроки в укриттях або адаптація за кордоном</div></div></div>
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start;"><div style="font-size:1.5rem;">😤</div><div><div style="font-weight:700;font-size:1.05rem;margin-bottom:4px;">4. Бої за уроки</div><div style="font-size:.9rem;color:var(--muted);">Сльози, крики та роль «наглядача» щовечора</div></div></div>
+    <div class="card" style="grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;"><div style="font-size:1.5rem;">🔋</div><div><div style="font-weight:700;font-size:1.05rem;margin-bottom:4px;">5. Батьківське виснаження</div><div style="font-size:.9rem;color:var(--muted);">Страх не витримати ще 9 місяців контролю</div></div></div>
+  </div>
+</div>
+
+<!-- 3: ROLES -->
+<div class="slide bg-cream" data-n="3">
+  <div class="snum">3 / 30</div>
+  <div class="tag tg-c">Зміна ролі</div>
+  <h2 style="margin-bottom:18px;">«Контролер» чи «Тренер»?</h2>
+  <div class="two" style="gap:18px;">
+    <div class="bad">
+      <div class="bl-bad">❌ Модель «Контролер»</div>
+      Будить, стоїть над душею, складає рюкзак<br><br>
+      <strong>Результат:</strong> пасивність, навчена безпорадність, хронічні конфлікти
+    </div>
+    <div class="good">
+      <div class="bl-good">✅ Модель «Тренер»</div>
+      Створює правила, дає інструменти, передає наслідки<br><br>
+      <strong>Результат:</strong> самоорганізація, внутрішня мотивація, довіра
+    </div>
+  </div>
+  <div class="hl-s hl" style="margin-top:16px;font-size:1.05rem;">Найкращий тренер не грає замість команди — він будує середовище, в якому команді вигідно грати добре.</div>
+</div>
+
+<!-- 4: CASE rucksack -->
+<div class="slide bg-sand" data-n="4">
+  <div class="snum">Кейс</div>
+  <div class="tag tg-sa">📌 Кейс</div>
+  <h2>Оля, 9 р. — рюкзак кожного вечора</h2>
+  <div class="two" style="gap:22px;margin-top:14px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="bad"><div class="bl-bad">❌ Ситуація</div>Мама збирає рюкзак з 1 класу. Одного дня захворіла — Оля пішла без пенала і зошита.</div>
+      <div class="bad"><div class="bl-bad">❌ Що відбулось</div>Оля ніколи не тренувала цей навик — мама щоразу рятувала її від наслідків.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="good"><div class="bl-good">✅ Як інакше</div>З 7 років — список у малюнках на дверях «Мій рюкзак». Перший тиждень — разом. Далі — самостійно.</div>
+      <div class="card-sa"><div class="ctitle ct-sa">💡 Висновок</div><div style="font-size:1rem;line-height:1.6;">Наслідок забутого пенала — набагато кращий учитель, ніж мамин контроль.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5: SDT -->
+<div class="slide bg-ocean" data-n="5">
+  <div class="snum">5 / 30</div>
+  <div class="tag tg-o">Наукова база</div>
+  <div class="two" style="gap:28px;align-items:center;">
+    <div>
+      <h2 style="margin-bottom:20px;">Теорія самодетермінації</h2>
+      <div style="font-size:clamp(2.5rem,5vw,4rem);font-weight:900;font-family:'Unbounded',sans-serif;color:var(--coral);line-height:1;margin-bottom:8px;">-35%</div>
+      <div style="font-size:1.1rem;color:var(--ink2);margin-bottom:18px;font-weight:500;">внутрішньої мотивації при жорсткому контролі та залякуванні</div>
+      <div style="font-size:.8rem;color:var(--muted);">Deci & Ryan, University of Rochester</div>
+    </div>
+    <div>
+      <div class="ctitle ct-o" style="margin-bottom:14px;">3 БАЗОВІ ПОТРЕБИ ДЛЯ МОТИВАЦІЇ</div>
+      <div class="step"><div class="sn sn-o">1</div><div><strong>Автономія</strong><br><span style="font-size:.9em;color:var(--muted);">«Я сам впливаю на свій вибір»</span></div></div>
+      <div class="step"><div class="sn sn-o">2</div><div><strong>Компетентність</strong><br><span style="font-size:.9em;color:var(--muted);">«Я бачу свій прогрес і вмію це»</span></div></div>
+      <div class="step" style="background:var(--ocean-ll);border-color:var(--ocean-l);"><div class="sn sn-o">3</div><div><strong>Зв'язок / Прийняття</strong><br><span style="font-size:.9em;color:#1A4A6A;">«Мене люблять незалежно від оцінки»</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6: SLEEP BIO -->
+<div class="slide bg-mist" data-n="6">
+  <div class="snum">6 / 30</div>
+  <div class="tag tg-m">Біологія сну</div>
+  <h2>Чому воля і дисципліна не працюють без сну</h2>
+  <div class="two" style="gap:24px;margin-top:14px;">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card-m"><div class="ctitle ct-m">🧠 Префронтальна кора</div><div style="font-size:1rem;line-height:1.6;">Відповідає за самоконтроль і фокус уваги. Відключається <strong>першою</strong> при дефіциті сну.</div></div>
+      <div class="card-m"><div class="ctitle ct-m">🌙 Гормональний конфлікт</div><div style="font-size:1rem;line-height:1.6;">Синє світло екранів увечері блокує вироблення мелатоніну на <strong>50%</strong>.</div></div>
+    </div>
+    <div class="hl-m hl" style="font-size:1.05rem;">Ранкова істерика — це фізіологічне виснаження нервової системи, а не «поганий характер».<br><br>Невиспана дитина за столом = смартфон з 3% батареї, якому наказали монтувати 4К відео.</div>
+  </div>
+</div>
+
+<!-- 7: SLEEP SCIENCE -->
+<div class="slide bg-deep-ocean" data-n="7">
+  <div class="snum">7 / 30</div>
+  <div style="max-width:680px;margin:0 auto;text-align:center;">
+    <div class="tag" style="background:rgba(255,255,255,.18);color:white;">Наука · Prof. Avi Sadeh</div>
+    <h2 style="color:white;margin-bottom:28px;">Як 1 година сну впливає на інтелект</h2>
+    <div style="background:rgba(255,255,255,.15);border-radius:18px;padding:28px 36px;margin-bottom:20px;">
+      <div style="font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,3.8vw,3.2rem);font-weight:900;color:white;line-height:1.1;margin-bottom:12px;">-1 год сну = -2 роки<br>когнітивної зрілості</div>
+      <div style="font-size:1rem;color:rgba(255,255,255,.75);line-height:1.6;">Шестикласник з дефіцитом сну демонструє пам'ять і концентрацію на рівні учня четвертого класу.</div>
+    </div>
+    <div style="font-size:.85rem;color:rgba(255,255,255,.55);">Tel Aviv University · підтверджено метааналізом Walker (2017)</div>
+    <div style="margin-top:18px;background:rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;font-size:1rem;color:rgba(255,255,255,.85);font-weight:600;">📌 Перший крок до успішного навчального року — не нові підручники, а режим сну</div>
+  </div>
+</div>
+
+<!-- 8-10: REGIME BY AGE -->
+<div class="slide bg-ocean" data-n="8">
+  <div class="snum">8 / 30</div>
+  <div class="tag tg-o">Режим · 1–4 класи</div>
+  <h2>Інструменти для молодших (6–9 років)</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-o">1</div><div><strong>Візуальні картки рутини</strong><br><span style="font-size:.9em;color:var(--muted);">Послідовність у малюнках: «почистив зуби → одягнувся → з'їв сніданок»</span></div></div>
+    <div class="step"><div class="sn sn-o">2</div><div><strong>Пісочний годинник / Таймер</strong><br><span style="font-size:.9em;color:var(--muted);">Дитина змагається з часом, а не сваряться з батьками</span></div></div>
+    <div class="step"><div class="sn sn-o">3</div><div><strong>Вечірній сенсорний місток</strong><br><span style="font-size:.9em;color:var(--muted);">Купання → книга при теплому світлі → обійми</span></div></div>
+  </div>
+  <div class="age" style="margin-top:16px;"><span class="abadge">6–9 р.</span>Час сну: 21:00–21:30 · Гаджети вимкнути о 20:30 · Картки — у ванній та на вішалці</div>
+</div>
+
+<div class="slide bg-ocean" data-n="9">
+  <div class="snum">9 / 30</div>
+  <div class="tag tg-o">Режим · 5–8 класи</div>
+  <h2>Інструменти для підлітків (10–14 років)</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-o">1</div><div><strong>Фізичний будильник</strong><br><span style="font-size:.9em;color:var(--muted);">Стоїть в іншому кутку — треба підвестися, щоб вимкнути</span></div></div>
+    <div class="step"><div class="sn sn-o">2</div><div><strong>Загальносімейний «шатдаун»</strong><br><span style="font-size:.9em;color:var(--muted);">О 21:30 всі девайси — на станцію зарядки в коридорі. Всі, включно з батьками</span></div></div>
+    <div class="step"><div class="sn sn-o">3</div><div><strong>Вечірня підготовка з вечора</strong><br><span style="font-size:.9em;color:var(--muted);">Одяг і рюкзак готуються до 21:00</span></div></div>
+  </div>
+  <div class="age" style="margin-top:16px;"><span class="abadge">10–14 р.</span>Час сну: 22:00–22:30 · Шатдаун о 21:30 · Правило домовляється РАЗОМ, не нав'язується</div>
+</div>
+
+<div class="slide bg-ocean" data-n="10">
+  <div class="snum">10 / 30</div>
+  <div class="tag tg-o">Режим · 9–11 класи</div>
+  <h2>Стратегія для випускників (15–17 років)</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-o">1</div><div><strong>Підліткова фаза сну зміщена біологічно</strong><br><span style="font-size:.9em;color:var(--muted);">Пік мелатоніну — на 1,5–2 год пізніше. Це не лінь, це фізіологія</span></div></div>
+    <div class="step"><div class="sn sn-o">2</div><div><strong>Природні наслідки</strong><br><span style="font-size:.9em;color:var(--muted);">Батьки — не «служба порятунку». Запізнився — сам пояснює в школі</span></div></div>
+    <div class="step" style="background:var(--ocean-ll);border-color:var(--ocean-l);"><div class="sn sn-o">3</div><div><strong>Угода дорослих</strong><br><span style="font-size:.9em;color:#1A4A6A;">Самостійне планування тижневого графіка підготовки</span></div></div>
+  </div>
+  <div class="age" style="margin-top:16px;"><span class="abadge">15–17 р.</span>Ідеально: 23:00–07:30 · Мінімум 8 год · Будильник — сам · Наслідки за запізнення — сам</div>
+</div>
+
+<!-- 11: CONTEXTS -->
+<div class="slide bg-cream" data-n="11">
+  <div class="snum">11 / 30</div>
+  <div class="tag tg-m">Різні контексти</div>
+  <h2>Україна та закордон — різні виклики, одна мета</h2>
+  <div class="two" style="gap:18px;margin-top:14px;">
+    <div class="card-o">
+      <div class="ctitle ct-o">🇺🇦 Сім'ї в Україні</div>
+      <div class="bul bo" style="font-size:1rem;">Переривчасте навчання, уроки в укриттях, безсонні ночі</div>
+      <div class="bul bo" style="font-size:1rem;">Рішення: «зниження планки» + «бокс спокою» в укриття</div>
+      <div style="margin-top:10px;font-size:.88rem;color:var(--ocean);font-style:italic;">Бокс спокою: книга, блокнот, навушники з музикою, улюблена іграшка</div>
+    </div>
+    <div class="card-m">
+      <div class="ctitle ct-m">🌍 Сім'ї за кордоном</div>
+      <div class="bul bm" style="font-size:1rem;">Мовний бар'єр, криза самооцінки, подвійне навантаження</div>
+      <div class="bul bm" style="font-size:1rem;">Рішення: акцент на адаптації, мінімум академічних вимог перші 3 місяці</div>
+      <div style="margin-top:10px;font-size:.88rem;color:var(--muted);font-style:italic;">Адаптація до нової мови — це вже величезна когнітивна робота</div>
+    </div>
+  </div>
+</div>
+
+<!-- 12: SAFETY -->
+<div class="slide bg-deep-sage" data-n="12">
+  <div class="snum">12 / 30</div>
+  <div style="max-width:680px;margin:0 auto;text-align:center;">
+    <div class="tag" style="background:rgba(255,255,255,.18);color:white;">Ключовий принцип</div>
+    <h2 style="color:white;margin-bottom:24px;">Безпека як фундамент автономії</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+      <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:14px 22px;display:flex;align-items:center;gap:14px;text-align:left;">
+        <div style="font-size:1.8rem;flex-shrink:0;">🏛</div>
+        <div style="font-size:1.1rem;font-weight:600;color:white;">Основа: Емоційна безпека</div>
+      </div>
+      <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:14px 22px;display:flex;align-items:center;gap:14px;text-align:left;">
+        <div style="font-size:1.8rem;flex-shrink:0;">🤝</div>
+        <div style="font-size:1.1rem;font-weight:600;color:white;">Середина: Соціальний комфорт</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:14px 22px;display:flex;align-items:center;gap:14px;text-align:left;">
+        <div style="font-size:1.8rem;flex-shrink:0;">⭐</div>
+        <div style="font-size:1.1rem;font-weight:600;color:white;">Вершина: Академічні досягнення</div>
+      </div>
+    </div>
+    <div style="font-size:1rem;color:rgba(255,255,255,.8);line-height:1.7;">📌 Завдання першого тижня вересня: нуль розмов про оцінки. Лише: «Як тобі було? Хто сидить поруч?»</div>
+  </div>
+</div>
+
+<!-- 13: AMYGDALA -->
+<div class="slide bg-coral" data-n="13">
+  <div class="snum">13 / 30</div>
+  <div class="tag tg-c">Наука · Harvard</div>
+  <div class="two" style="gap:28px;align-items:center;">
+    <div>
+      <h2 style="margin-bottom:20px;">Як стрес блокує пам'ять</h2>
+      <div class="bul bc">При високому кортизолі амигдала перехоплює контроль у гіпокампа</div>
+      <div class="bul bc">Оперативна пам'ять тимчасово скорочується <strong>до 50%</strong></div>
+      <div class="bul bc">Крик батьків фізично позбавляє дитину можливості зрозуміти умову задачі</div>
+      <div class="sci" style="margin-top:14px;"><div class="sci-lbl">Джерело</div>Harvard Center on the Developing Child (2016) · McEwen (2008)</div>
+    </div>
+    <div class="casebox" style="border-left-color:var(--coral);">
+      <div class="caselbl" style="color:var(--coral);">📌 Кейс · Максим, 11 р.</div>
+      Тато підганяє щовечора: «Швидше! Це ж просто!»<br><br>
+      Максим блокується. Помилок більше, не менше.<br><br>
+      <span style="color:var(--sage);font-weight:600;">✅ Як інакше:</span> «Спробуй сам, я поруч якщо знадобиться» — і мовчати.<br><br>
+      Через 2 тижні: «Тату, я сам розв'язав!»
+    </div>
+  </div>
+</div>
+
+<!-- 14-16: EMOTIONAL AGE -->
+<div class="slide bg-sage" data-n="14">
+  <div class="snum">14 / 30</div>
+  <div class="tag tg-s">Емоційна адаптація · 1–4 класи</div>
+  <h2>Підтримка молодших школярів (6–9 років)</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-s">1</div><div><strong>Тактильний предмет-оберіг у кишені</strong><br><span style="font-size:.9em;color:var(--muted);">Сердечко, брелок або записка від мами — знижує тривогу сепарації на цілий день</span></div></div>
+    <div class="step"><div class="sn sn-s">2</div><div><strong>Розвантаження вересня</strong><br><span style="font-size:.9em;color:var(--muted);">Скасувати додаткових репетиторів і розвивалки у перший місяць</span></div></div>
+    <div class="step"><div class="sn sn-s">3</div><div><strong>Теплий ритуал повернення</strong><br><span style="font-size:.9em;color:var(--muted);">20 хвилин щирої уваги БЕЗ питань про школу: «Я радий тебе бачити!»</span></div></div>
+  </div>
+  <div class="hl-s hl" style="margin-top:14px;font-size:1rem;">Замість допиту «Що ставили?» — обійми, тепла їжа і відчуття дому. Спочатку безпека — потім уроки.</div>
+</div>
+
+<div class="slide bg-sage" data-n="15">
+  <div class="snum">15 / 30</div>
+  <div class="tag tg-s">Емоційна адаптація · 5–8 класи</div>
+  <h2>Підтримка середньої школи (10–14 років)</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-s">1</div><div><strong>Фокус на стосунках з однолітками</strong><br><span style="font-size:.9em;color:var(--muted);">Для підлітка оцінка колективу важливіша за оцінки вчителів</span></div></div>
+    <div class="step"><div class="sn sn-s">2</div><div><strong>Адаптація до кабінетної системи</strong><br><span style="font-size:.9em;color:var(--muted);">10 нових вчителів = 10 різних вимог. Допоможіть структурувати щоденник</span></div></div>
+    <div class="step" style="background:var(--sage-ll);border-color:var(--sage-l);"><div class="sn sn-s">3</div><div><strong>Легалізуйте спад успішності у 5 класі</strong><br><span style="font-size:.9em;color:#1A5A3A;">Тимчасовий спад балів — норма адаптації. Не панікуйте!</span></div></div>
+  </div>
+</div>
+
+<div class="slide bg-sage" data-n="16">
+  <div class="snum">16 / 30</div>
+  <div class="tag tg-s">Емоційна адаптація · 9–11 класи</div>
+  <h2>Підтримка випускників (15–17 років)</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-s">1</div><div><strong>Зняти тиск НМТ/іспитів</strong><br><span style="font-size:.9em;color:var(--muted);">Замінити «ти завалиш майбутнє» на план дій «що робити у разі плану Б»</span></div></div>
+    <div class="step"><div class="sn sn-s">2</div><div><strong>Обов'язковий повний вихідний</strong><br><span style="font-size:.9em;color:var(--muted);">Один день без репетиторів на тиждень — профілактика вигорання</span></div></div>
+    <div class="step"><div class="sn sn-s">3</div><div><strong>Повага до власного темпу</strong><br><span style="font-size:.9em;color:var(--muted);">Право вибрати профіль і майбутню професію</span></div></div>
+  </div>
+  <div class="hl-s hl" style="margin-top:14px;font-size:1rem;">Покажіть підлітку: ваша любов не залежить від балу тесту. Дитина, яка знає це, вчиться краще.</div>
+</div>
+
+<!-- 17: COMMUNICATION -->
+<div class="slide bg-cream" data-n="17">
+  <div class="snum">17 / 30</div>
+  <div class="tag tg-s">Комунікація</div>
+  <h2>Валідація замість критики</h2>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="bad"><div class="bl-bad">❌</div>«Ти знову нічого не робиш, зберися!»</div>
+      <div class="good"><div class="bl-good">✅</div>«Я бачу, як тобі важко почати. Яка частина найскладніша?»</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="bad"><div class="bl-bad">❌</div>«Тобі аби в телефоні сидіти!»</div>
+      <div class="good"><div class="bl-good">✅</div>«Схоже, мозок перевантажений. Зробимо паузу на 15 хв?»</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="bad"><div class="bl-bad">❌</div>«Чому 7, а не 10?»</div>
+      <div class="good"><div class="bl-good">✅</div>«Що допомогло тобі вирішити ці завдання? Що треба для решти?»</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="bad"><div class="bl-bad">❌</div>«Усі встигають, а ти ні»</div>
+      <div class="good"><div class="bl-good">✅</div>«Ти рухаєшся у своєму темпі. Що заважає зараз?»</div>
+    </div>
+  </div>
+</div>
+
+<!-- 18: ZONES -->
+<div class="slide bg-ocean" data-n="18">
+  <div class="snum">18 / 30</div>
+  <div class="tag tg-o">Домашка · Зони відповідальності</div>
+  <h2>Матриця зон контролю</h2>
+  <div class="three" style="margin-top:16px;">
+    <div class="card-s">
+      <div class="ctitle ct-s">👧 Зона дитини (100%)</div>
+      <div class="bul bs" style="font-size:.95rem;">Увага на уроці</div>
+      <div class="bul bs" style="font-size:.95rem;">Виконання завдань</div>
+      <div class="bul bs" style="font-size:.95rem;">Збирання рюкзака</div>
+      <div class="bul bs" style="font-size:.95rem;">Оцінки та їх виправлення</div>
+    </div>
+    <div class="card-o">
+      <div class="ctitle ct-o">👨‍👩 Зона батьків</div>
+      <div class="bul bo" style="font-size:.95rem;">Організований стіл і освітлення</div>
+      <div class="bul bo" style="font-size:.95rem;">Режим харчування і сон</div>
+      <div class="bul bo" style="font-size:.95rem;">Допомога — <strong>лише за запитом</strong></div>
+    </div>
+    <div class="card-m">
+      <div class="ctitle ct-m">🏫 Зона школи</div>
+      <div class="bul bm" style="font-size:.95rem;">Викладання</div>
+      <div class="bul bm" style="font-size:.95rem;">Перевірка знань</div>
+      <div class="bul bm" style="font-size:.95rem;">Оцінювання</div>
+    </div>
+  </div>
+  <div class="hl hl-s" style="margin-top:14px;font-size:1rem;">Відповідальність неможливо передати, доки ви тримаєте її у своїх руках.</div>
+</div>
+
+<!-- 19: DWECK -->
+<div class="slide bg-sage" data-n="19">
+  <div class="snum">19 / 30</div>
+  <div class="tag tg-s">Наука · Carol Dweck · Stanford</div>
+  <div class="two" style="gap:28px;align-items:center;">
+    <div>
+      <h2 style="margin-bottom:20px;">Як хвалити, щоб розвивати мотивацію</h2>
+      <div class="bad" style="margin-bottom:14px;"><div class="bl-bad">❌ Похвала за інтелект</div>«Ти такий розумний!»<br><em style="font-size:.9em;color:var(--muted);">→ формує страх складних завдань і страх помилки</em></div>
+      <div class="good"><div class="bl-good">✅ Похвала за зусилля</div>«Ти спробував три різні способи й знайшов відповідь!»<br><em style="font-size:.9em;color:#1A4A2A;">→ збільшує наполегливість у 3 рази</em></div>
+    </div>
+    <div class="card-sa">
+      <div class="ctitle ct-sa">3 ФРАЗИ ДЛЯ ПРАКТИКИ</div>
+      <div class="bul bsa" style="font-size:.95rem;">«Я бачу, як багато ти попрацював над цим»</div>
+      <div class="bul bsa" style="font-size:.95rem;">«Цікаво, що ти спробував такий підхід»</div>
+      <div class="bul bsa" style="font-size:.95rem;">«Що тобі було найважче — і як ти з цим впорався?»</div>
+      <div style="margin-top:12px;font-size:.85rem;color:var(--muted);">Замість «Молодець!» — конкретне спостереження за процесом</div>
+    </div>
+  </div>
+</div>
+
+<!-- 20-22: HOMEWORK AGE -->
+<div class="slide bg-cream" data-n="20">
+  <div class="snum">20 / 30</div>
+  <div class="tag tg-sa">Домашка · 1–4 класи</div>
+  <h2>Правило «Зеленого маркера»</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-sa">1</div><div><strong>Техніка «Зеленого маркера»</strong><br><span style="font-size:.9em;color:var(--muted);">Спочатку обводимо найкращу літеру або правильний приклад — не перекреслюємо помилки</span></div></div>
+    <div class="step"><div class="sn sn-sa">2</div><div><strong>Покроковий відхід батьків</strong><br><span style="font-size:.9em;color:var(--muted);">Поруч 5 хв → на кухню → повертаюся за твоїм сигналом. З кожним тижнем — довше</span></div></div>
+    <div class="step"><div class="sn sn-sa">3</div><div><strong>Обмеження часу ДЗ</strong><br><span style="font-size:.9em;color:var(--muted);">Не більше 40–45 хвилин на все у початковій школі</span></div></div>
+  </div>
+  <div class="hl-sa hl" style="margin-top:14px;font-size:1rem;">Мозок фокусується на тому, що підсвічено. Зелений маркер закріплює успішний досвід.</div>
+</div>
+
+<div class="slide bg-cream" data-n="21">
+  <div class="snum">21 / 30</div>
+  <div class="tag tg-sa">Домашка · 5–8 класи</div>
+  <h2>Метод «Помодоро»</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-sa">1</div><div><strong>Сесії фокусу Pomodoro</strong><br><span style="font-size:.9em;color:var(--muted);">25 хв зосередженої роботи → 5 хв фізичного відпочинку (без соцмереж!)</span></div></div>
+    <div class="step"><div class="sn sn-sa">2</div><div><strong>Правило запиту на допомогу</strong><br><span style="font-size:.9em;color:var(--muted);">Батьки підходять лише якщо дитина сформулювала конкретне питання: «Я двічі прочитав, не розумію ось це речення»</span></div></div>
+    <div class="step"><div class="sn sn-sa">3</div><div><strong>Чорновик — за бажанням</strong><br><span style="font-size:.9em;color:var(--muted);">Скасувати переписування по три рази</span></div></div>
+  </div>
+</div>
+
+<div class="slide bg-cream" data-n="22">
+  <div class="snum">22 / 30</div>
+  <div class="tag tg-sa">Домашка · 9–11 класи</div>
+  <h2>Право на безпечну помилку</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-sa">1</div><div><strong>Нуль перевірок зошитів з боку батьків</strong><br><span style="font-size:.9em;color:var(--muted);">Якщо немає прямого прохання підлітка</span></div></div>
+    <div class="step"><div class="sn sn-sa">2</div><div><strong>Легалізація помилки</strong><br><span style="font-size:.9em;color:var(--muted);">Низький бал = робоча інформація про тему, а не сімейна трагедія</span></div></div>
+    <div class="step" style="background:var(--sand-ll);border-color:var(--sand-l);"><div class="sn sn-sa">3</div><div><strong>Пріоритет профільних дисциплін</strong><br><span style="font-size:.9em;color:#6A4A10;">Право концентруватися на тому, що важливо для майбутнього</span></div></div>
+  </div>
+  <div class="casebox" style="margin-top:14px;">
+    <div class="caselbl">📌 Кейс · Катя, 16 р.</div>
+    Мама перевіряла щодня → Катя навчилась уникати контролю, а не навчатись.<br>
+    <span style="color:var(--sage);font-weight:600;">✅ Після передачі відповідальності:</span> перший місяць — спад оцінок. Другий — Катя сама прийшла за допомогою перед важливим тестом.
+  </div>
+</div>
+
+<!-- 23: BOREDOM -->
+<div class="slide bg-lavender" data-n="23">
+  <div class="snum">23 / 30</div>
+  <div class="tag tg-l">Баланс</div>
+  <div class="two" style="gap:28px;align-items:center;">
+    <div>
+      <h2 style="margin-bottom:18px;">Обов'язкове право на нудьгу</h2>
+      <div class="bul" style="font-size:1.1rem;"><span style="font-size:.5rem;margin-top:8px;color:var(--lavender);flex-shrink:0;">◆</span>Дефолт-система мозку (DMN) активна в «нічогонероблення» — консолідує пам'ять і розвиває креативність</div>
+      <div class="bul" style="font-size:1.1rem;"><span style="font-size:.5rem;margin-top:8px;color:var(--lavender);flex-shrink:0;">◆</span>Правило <strong>1,5–2 год тиші</strong> щодня без гаджетів і гуртків</div>
+      <div class="bul" style="font-size:1.1rem;"><span style="font-size:.5rem;margin-top:8px;color:var(--lavender);flex-shrink:0;">◆</span>Максимум <strong>2–3 секції</strong> на тиждень</div>
+      <div class="sci" style="margin-top:14px;"><div class="sci-lbl">Raichle (2015)</div>Дитина, яка «нудьгує» 2 год на день, має кращу пам'ять і вищу креативність.</div>
+    </div>
+    <div class="card-l" style="text-align:center;padding:32px 24px;">
+      <div style="font-size:4rem;margin-bottom:14px;">🌿</div>
+      <div style="font-family:'Unbounded',sans-serif;font-size:1.2rem;font-weight:700;color:var(--lavender);margin-bottom:12px;">«Мені нудно» —</div>
+      <div style="font-size:1rem;color:var(--ink2);line-height:1.7;">це пусковий механізм власної фантазії та самостійності.<br><br>Перевантажений гуртками графік вбиває внутрішню мотивацію.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 24-25: GADGETS SCIENCE -->
+<div class="slide bg-mist" data-n="24">
+  <div class="snum">24 / 30</div>
+  <div class="tag tg-m">Дофамінова пастка</div>
+  <h2>Чому екран перемагає школу</h2>
+  <div class="two" style="gap:22px;margin-top:14px;">
+    <div class="bad">
+      <div class="bl-bad">⚡ Швидкий дофамін</div>
+      Алгоритми TikTok/YouTube — миттєва винагорода кожні <strong>15 секунд</strong>
+    </div>
+    <div class="good">
+      <div class="bl-good">🧠 Повільний дофамін</div>
+      Розв'язання складної задачі — <strong>20 хвилин</strong> напруги до задоволення
+    </div>
+  </div>
+  <div class="hl-m hl" style="margin-top:16px;font-size:1.05rem;">Мозок дитини природно обирає найлегший шлях — це біологія, а не лінь. Заборона не формує навичку. Формує — поступова саморегуляція.</div>
+</div>
+
+<div class="slide bg-deep-ocean" data-n="25">
+  <div class="snum">25 / 30</div>
+  <div style="max-width:700px;margin:0 auto;text-align:center;">
+    <div class="tag" style="background:rgba(255,255,255,.18);color:white;">Наука · Brain Drain</div>
+    <h2 style="color:white;margin-bottom:28px;">Ціна відволікання</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+      <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:20px 16px;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:2rem;font-weight:900;color:white;line-height:1;margin-bottom:8px;">23 хв 15 с</div>
+        <div style="font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.5;">потрібно мозку для відновлення глибокого фокусу після <strong style="color:white;">одного сповіщення</strong></div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.45);margin-top:8px;">Dr. Gloria Mark, UC Irvine</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:20px 16px;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:2rem;font-weight:900;color:white;line-height:1;margin-bottom:8px;">-20%</div>
+        <div style="font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.5;">оперативної пам'яті, якщо смартфон просто лежить на столі <strong style="color:white;">екраном донизу</strong></div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.45);margin-top:8px;">Ward et al., UT Austin</div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;font-size:1rem;color:rgba(255,255,255,.9);font-weight:600;">📌 На час уроків смартфон — в іншій кімнаті. Не вимкнений, а в іншій кімнаті.</div>
+  </div>
+</div>
+
+<!-- 26-28: GADGETS AGE -->
+<div class="slide bg-cream" data-n="26">
+  <div class="snum">26 / 30</div>
+  <div class="tag tg-m">Гаджети · 1–4 класи</div>
+  <h2>Фізичні межі</h2>
+  <div class="three" style="margin-top:16px;">
+    <div class="card-o" style="text-align:center;padding:22px 16px;">
+      <div style="font-size:2rem;margin-bottom:10px;">📦</div>
+      <div class="ctitle ct-o">Парковка для гаджетів</div>
+      <div style="font-size:.95rem;color:var(--ink2);line-height:1.6;">Спеціальна коробка до повного виконання уроків. Спільна для всієї сім'ї.</div>
+    </div>
+    <div class="card-m" style="text-align:center;padding:22px 16px;">
+      <div style="font-size:2rem;margin-bottom:10px;">⏳</div>
+      <div class="ctitle ct-m">Чіткий таймінг</div>
+      <div style="font-size:.95rem;color:var(--ink2);line-height:1.6;">Не більше 45–60 хв ігрового часу на день за пісочним годинником.</div>
+    </div>
+    <div class="card-s" style="text-align:center;padding:22px 16px;">
+      <div style="font-size:2rem;margin-bottom:10px;">🎲</div>
+      <div class="ctitle ct-s">Альтернатива</div>
+      <div style="font-size:.95rem;color:var(--ink2);line-height:1.6;">Настільні ігри, конструктор, прогулянка після завершення екранного часу.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide bg-cream" data-n="27">
+  <div class="snum">27 / 30</div>
+  <div class="tag tg-m">Гаджети · 5–8 класи</div>
+  <h2>Сімейний цифровий контракт</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-o">1</div><div><strong>Прозорий договір</strong><br><span style="font-size:.9em;color:var(--muted);">Правила обговорюються разом і «підписуються» обома сторонами</span></div></div>
+    <div class="step"><div class="sn sn-o">2</div><div><strong>Зони без екранів</strong><br><span style="font-size:.9em;color:var(--muted);">Обідній стіл та спальня за 1 год до сну. Правило діє і для батьків!</span></div></div>
+    <div class="step"><div class="sn sn-o">3</div><div><strong>Без несподіваних конфіскацій</strong><br><span style="font-size:.9em;color:var(--muted);">Санкції відомі заздалегідь і не залежать від настрою мами чи тата</span></div></div>
+  </div>
+  <div class="hl hl-m" style="margin-top:14px;font-size:1rem;">Якщо батьки сидять у смартфонах за вечерею — жодне правило не працюватиме.</div>
+</div>
+
+<div class="slide bg-cream" data-n="28">
+  <div class="snum">28 / 30</div>
+  <div class="tag tg-m">Гаджети · 9–11 класи</div>
+  <h2>Цифрова саморегуляція</h2>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+    <div class="step"><div class="sn sn-o">1</div><div><strong>Додатки фокусу</strong><br><span style="font-size:.9em;color:var(--muted);">Forest, Opal, режим «Не турбувати» — дають дофамін від досягнення</span></div></div>
+    <div class="step"><div class="sn sn-o">2</div><div><strong>Спільний аналіз екранного часу</strong><br><span style="font-size:.9em;color:var(--muted);">Щотижневий перегляд статистики без докорів. Покажіть свою статистику першим</span></div></div>
+    <div class="step"><div class="sn sn-o">3</div><div><strong>Розділення простору</strong><br><span style="font-size:.9em;color:var(--muted);">Навчання на ноутбуці без відкритих месенджерів</span></div></div>
+  </div>
+</div>
+
+<!-- 29: ROADMAP -->
+<div class="slide bg-deep-sage" data-n="29">
+  <div class="snum">29 / 30</div>
+  <div class="tag" style="background:rgba(255,255,255,.2);color:white;">Маршрутна карта вересня</div>
+  <h2 style="color:white;margin-bottom:22px;">4 тижні до автономії</h2>
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:680px;">
+    <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px 22px;display:flex;gap:18px;align-items:center;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.1rem;color:white;min-width:80px;">Тиждень 1</div>
+      <div style="font-size:1rem;color:rgba(255,255,255,.9);font-weight:500;">Сон та ранкові ритуали · <em style="opacity:.75">Нуль претензій до оцінок</em></div>
+    </div>
+    <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px 22px;display:flex;gap:18px;align-items:center;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.1rem;color:white;min-width:80px;">Тиждень 2</div>
+      <div style="font-size:1rem;color:rgba(255,255,255,.9);font-weight:500;">Організація робочого столу та цифровий контракт</div>
+    </div>
+    <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px 22px;display:flex;gap:18px;align-items:center;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.1rem;color:white;min-width:80px;">Тиждень 3</div>
+      <div style="font-size:1rem;color:rgba(255,255,255,.9);font-weight:500;">Вихід батьків із процесу ДЗ · Pomodoro / допомога за запитом</div>
+    </div>
+    <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:16px 22px;display:flex;gap:18px;align-items:center;">
+      <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:1.1rem;color:white;min-width:80px;">Тиждень 4</div>
+      <div style="font-size:1rem;color:white;font-weight:600;">Ревізія гуртків та закріплення правил безпеки</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;font-size:.9rem;color:rgba(255,255,255,.6);">Одна зміна на тиждень — реалістично і стабільно.</div>
+</div>
+
+<!-- 30: SUMMARY + QA -->
+<div class="slide bg-ocean" data-n="30">
+  <div class="snum">30 / 30</div>
+  <div class="two" style="gap:24px;align-items:start;">
+    <div>
+      <div class="tag tg-o">3 золоті правила</div>
+      <h2 style="margin-bottom:16px;">Стосунки дорожчі за оцінки</h2>
+      <div class="know">
+        <div class="kdtitle kt">💡 Запам'ятайте</div>
+        <div class="kditem" style="border-left-color:var(--ocean);">Оцінка вимірює знання у конкретний день, а не особистість дитини</div>
+        <div class="kditem" style="border-left-color:var(--ocean);">Ваша роль — безпечна гавань, а не другий суворий вчитель</div>
+        <div class="kditem" style="border-left-color:var(--ocean);">Самостійність народжується там, де є довіра і право на помилку</div>
+      </div>
+      <div class="hl hl-s" style="margin-top:14px;font-size:.95rem;">Через 10 років дитина не пам'ятатиме оцінку за домашку. Але пам'ятатиме — чи була вона прийнятою вдома.</div>
+    </div>
+    <div>
+      <div class="tag tg-s">Q&A</div>
+      <h2>Ваші запитання</h2>
+      <div style="font-size:1.1rem;color:var(--ink2);line-height:1.8;margin-top:10px;font-weight:500;">Завдання на тиждень:<br><br><strong>Оберіть ОДНЕ правило з сьогодні.<br>Впровадьте лише його — 7 днів.</strong></div>
+      <div class="card-s" style="margin-top:14px;padding:16px 18px;">
+        <div class="ctitle ct-s" style="margin-bottom:10px;">📚 Рекомендована literatura</div>
+        <div style="font-size:.88rem;color:var(--ink2);line-height:1.9;">📖 Carol Dweck — «Mindset»<br>📖 Matthew Walker — «Why We Sleep»<br>📖 Ден Сігел — «Цільний мозок дитини»<br>📖 Адель Фабер — «Як говорити, щоб діти слухали»</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div id="npanel">
+  <div id="nhdr"><div id="nlbl">🎤 Коментар спікера</div><button id="nclose" onclick="tN()">✕ закрити</button></div>
+  <div id="ntxt"></div>
+</div>
+
+<div id="ctrl">
+  <div class="cl"><button class="nbtn" onclick="ch(-1)">◀ Назад</button><button class="nbtn" onclick="ch(1)">Вперед ▶</button></div>
+  <div class="cc"><div id="pbar"><div id="pfill"></div></div><div id="scount"></div></div>
+  <div class="cr">
+    <button class="cbtn" id="ntoggle" onclick="tN()">🎤 Нотатки (N)</button>
+    <button class="cbtn" onclick="tT()">⏱ Таймер</button>
+    <div id="tdsp">00:00</div>
+    <button class="cbtn" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶ Full</button>
+  </div>
+</div>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const ids=['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'];
+let cur=0,tRun=false,tSec=0,tInt,tStart;
+const NOTES={
+'0':`Відкрити трансляцію. Перевірити звук. Привітати всіх учасників, дати 2-3 хвилини на підключення. Нагадати структуру вебінару.`,
+'1':`Коротке знайомство. Я щодня працюю з дітьми і батьками - і бачу, як починається навчальний рік зсередини. Сьогодні буде багато конкретики - жодної абстрактної теорії. Ми з вами домовимося одразу: сьогодні тут немає правильних і неправильних батьків. Є батьки, які прийшли, щоб зрозуміти.`,
+'2':`Попросити написати в чат: цифру від 1 до 5, яка тривога резонує найбільше. Або всі - якщо всі. Більшість батьків відчувають одразу всі 5 пунктів. Причина - не в тому, що з нашими дітьми щось не так. Причина - в системній пастці: ми намагаємося розв'язати проблеми посиленням власного контролю. Але чим більше контролюємо ми, тим менше робить дитина.`,
+'3':`Архітектор не будує будівлю своїми руками щодня - він закладає фундамент та створює проект. Наша місія - створити середовище, в якому дитині стане вигідно і зручно вчитися самостійно. Коли ми робимо за дитину те, на що вона вже здатна за віком, ми транслюємо їй приховане повідомлення: "Ти без мене пропадеш".`,
+'4':`Ситуація: мама збирає рюкзак Олі з 1 класу. Зараз Олі 9. Одного дня мама захворіла - Оля пішла без пенала і зошита. Скандал. Висновок: наслідок забутого пенала - набагато кращий учитель, ніж мамин контроль. Список у малюнках - компенсує незрілість плануючих функцій мозку і водночас тренує їх.`,
+'5':`Це науково доведений факт: людський мозок чинить опір тиску. Що більше дитину примушують фразами "ти зобов'язаний" і "поки не зробиш - не встанеш", то швидше вимикаються дофамінові рецептори пізнавального інтересу. Навчання стає відбуванням покарання. Зверніть увагу на третю потребу - Зв'язок. Якщо дитина відчуває, що вас цікавлять лише оцінки - мотивація руйнується навіть при хорошому режимі.`,
+'6':`Уявіть, що ви вимагаєте від смартфона з 3% батареї монтувати 4К відео. Те саме відбувається, коли невиспану дитину саджають за уроки. Дефіцит сну - це не питання дисципліни дитини. Це питання середовища, яке створюємо ми, дорослі.`,
+'7':`Ці цифри означають: якщо дитина лягає о 23:00 і встає о 6:30 - вона хронічно недосипає. Вся ваша підготовка: репетитори, зошити, мотиваційні розмови - марна, якщо дитина недоспала. Конкретний план: за 3 тижні до першого дня школи починаємо зміщувати час сну по 15 хвилин на день раніше.`,
+'8':`У початковій школі діти мислять образами. Фраза "Швидше, ми запізнюємося!" викликає лише паніку. Замініть голос мами на візуальну картку або таймер: "Подивись на картку, що у нас наступне?" Дитина відчуває свій контроль. Чому це працює: у 6-9 років префронтальна кора тільки формується. Зовнішня структура (картки, таймер) компенсує те, що мозок ще не може сам.`,
+'9':`У середній школі починається протест проти прямого контролю. Не сваріться вранці біля ліжка. Ключове слово: домовтеся РАЗОМ, а не вводьте правила зверху. Підліток, який погодився на правило, дотримується його в 3 рази частіше, ніж підліток, якому його нав'язали.`,
+'10':`У 15-17 років батьки більше не можуть фізично змусити спати. Тут працює лише чесна розмова про біологію та передача наслідків. Якщо старшокласник запізнився - він сам пояснює це в школі, без виправдувальних записок від батьків. Важлива деталь: підліткова фаза сну дійсно зміщена біологічно - це не лінь.`,
+'11':`В Україні ми маємо захистити дитину від перевтоми після нічних атак, а за кордоном - не зламати її двома паралельними шкільними програмами. Бокс спокою: невелика коробка в укритті з книгою, блокнотом, навушниками з музикою, іграшкою для молодших. Для сімей за кордоном: не поспішайте з другою школою. Дайте дитині мінімум 3 місяці.`,
+'12':`Неможливо вимагати автономії та високих оцінок від дитини, яка перебуває в хронічній тривозі. Будь-які інструменти самоорганізації лягають тільки на спокійну нервову систему. Практичне завдання для першого тижня вересня: НУЛЬ розмов про оцінки. Лише: "Як тобі було? Хто сидить поруч?"`,
+'13':`Коли ви кричите: "Скільки буде 5 на 5?!", дитина не згадує таблицю множення. Її мозок буквально заблокований страхом. Правило: спочатку регуляція - потім освіта. Якщо дитина в стресі - зупиніться. Склянка води, обійми, пауза. Потім - задача.`,
+'14':`Першокласники та молодші школярі витримують шалене сенсорне навантаження. Замість допиту "Що ставили?" дайте дитині обійми, теплу їжу та відчуття дому. Маленький талісман у кишені знижує рівень дитячої тривоги на цілий день.`,
+'15':`У 5-6 класах оцінки майже завжди тимчасово падають - це норма адаптації до багатьох нових вчителів. Не панікуйте. Головне - підтримати дитину в побудові стосунків з однолітками. Підліток 10-12 років більше страждає від соціального відторгнення, ніж від поганої оцінки.`,
+'16':`Старшокласники живуть під колосальним суспільним тиском. Якщо дім стає філією екзаменаційної комісії, дитина ламається. Покажіть підлітку, що ваша любов не залежить від балу тесту.`,
+'17':`Валідація почуттів - це не потакання ліні. Це визнання реальності стану дитини. Коли дитина чує, що її розуміють, опір зникає. Нейрологічне пояснення: фраза "я бачу, що тобі важко" активує острівцеву кору і знижує активність амигдали - тобто буквально знижує стрес фізіологічно.`,
+'18':`Золоте правило: відповідальність неможливо передати, доки ви тримаєте її у своїх руках. Якщо ви нагадуєте про кожен номер вправи - завдання робите ви, а не дитина. Передача відповідальності - поступово, за віком. 1-2 кл: разом. 3-4 кл: дитина сама, батьки за запитом. 5+: повна автономія.`,
+'19':`Коли ми хвалимо за оцінку, дитина боїться втратити статус і списує. Коли ми помічаємо зусилля: "Я бачу, як ти старався над цим кресленням", дитина вчиться долати труднощі. Три фрази для практики замість "Молодець!": конкретне спостереження за процесом.`,
+'20':`Наш мозок фокусується на тому, що підсвічено. Якщо весь зошит червоний, дитина бачить лише свою невдачу. Зелений маркер закріплює успішний досвід. Про покроковий відхід: це тренування самостійності. З кожним тижнем - довше. Не перевіряйте одразу - спочатку запитайте: "Як ти?"`,
+'21':`У 5-8 класах домашнє завдання часто перетворюється на нескінченне сидіння. Метод Pomodoro вчить працювати відрізками з високою концентрацією. Перерва без соцмереж: мозку потрібен default mode - режим осмислення. Соцмережі цей режим блокують.`,
+'22':`Якщо старшокласник не навчиться самостійно отримувати наслідки зараз, це станеться в університеті, але ціна буде набагато вищою. Про помилку як дані: "Ти отримав 60 балів. Які теми хочеш повторити?" - замість "Чому лише 60?!"`,
+'23':`Не бійтеся, якщо дитина каже: "Мені нудно". Нудьга - це пусковий механізм власної фантазії та самостійності. Перевантажений гуртками графік вбиває внутрішню мотивацію. Запитайте себе: якщо у вашої дитини раптово вільна година - що вона робить? Якщо одразу бере телефон - сигнал.`,
+'24':`Ми не можемо змагатися з цілими корпораціями, які розробляють соцмережі, за допомогою моралізаторства. Ми маємо створити фізичні бар'єри. Заборона не формує навичку. Формує - поступова саморегуляція. Спочатку зовнішні межі. Потім внутрішній контроль.`,
+'25':`Навіть якщо телефон вимкнений, але лежить на столі, частина ресурсу мозку витрачається на те, щоб ігнорувати його. Головне правило: на час уроків смартфон - в іншій кімнаті. Це гігієна, а не суворість.`,
+'26':`У початковій школі самоконтроль ще не зрілий. Зовнішні рамки - це турбота про нервову систему дитини, а не покарання. Коробка-парковка має бути спільною - туди кладуть гаджети всі члени сім'ї під час вечері та уроків.`,
+'27':`Головна умова дієвості контракту: чесність. Якщо батьки самі сидять у смартфонах за вечерею, жодне правило не працюватиме. Підліток дуже точно зчитує подвійні стандарти.`,
+'28':`У старших класах наша мета - навчити підлітка керувати своїм цифровим споживанням, бо в університеті контролювати його вже не буде кому. Спільний перегляд статистики без докорів: покажіть свою статистику першим. Це розмова рівних.`,
+'29':`Не намагайтеся змінити все за один день. Впроваджуйте по одній зміні на тиждень. Перший тиждень - ТІЛЬКИ сон. Ніяких нових правил, ніяких розмов про оцінки. Одна зміна в тиждень - це реалістично і стабільно.`,
+'30':`Через 10 років ваша дитина не згадає, яку оцінку вона отримала за домашку з математики у вівторок. Але вона назавжди запам'ятає, чи була вона прийнятою вдома. Завершити: "Дякуємо, що ви тут. Ваша присутність - доказ того, що вам важливі ваші діти і ваші стосунки з ними."`
+};
+function show(i){
+  slides.forEach(function(s){s.classList.remove('active');});
+  slides[i].classList.add('active');
+  document.getElementById('ntxt').textContent=NOTES[ids[i]]||'';
+  document.getElementById('pfill').style.width=(i/(slides.length-1)*100)+'%';
+  document.getElementById('scount').textContent=(i+1)+' / '+slides.length;
+}
+function ch(d){cur=Math.max(0,Math.min(slides.length-1,cur+d));show(cur);}
+function tN(){var p=document.getElementById('npanel'),b=document.getElementById('ntoggle');p.classList.toggle('open');b.classList.toggle('on');}
+function tT(){
+  if(!tRun){tStart=Date.now()-tSec*1000;tInt=setInterval(function(){tSec=Math.floor((Date.now()-tStart)/1000);var m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');document.getElementById('tdsp').textContent=m+':'+s;},500);tRun=true;}
+  else{clearInterval(tInt);tRun=false;}
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')ch(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')ch(-1);
+  if(e.key==='n'||e.key==='N')tN();
+  if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  if(e.key==='Escape'&&document.getElementById('npanel').classList.contains('open'))tN();
+});
+show(0);
+</script>
+</body>
+</html>
